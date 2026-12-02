@@ -1114,7 +1114,7 @@ function setLast(n){try{localStorage.setItem(LAST_KEY,String(n))}catch(e){}}
 function save(){if(!activeSlot||!s)return;const w=readSlot(activeSlot)||{name:"World "+activeSlot,created:Date.now()};w.s=s;w.updated=Date.now();if(writeSlot(activeSlot,w))setLast(activeSlot)}
 (function migrate(){if(readSlot(1)||readSlot(2)||readSlot(3))return;for(const k of[KEY,"lastSupplyV2"]){try{const v=JSON.parse(localStorage.getItem(k));if(v&&typeof v==="object"){const t=Date.now();writeSlot(1,{name:"My First World",created:t,updated:t,s:v});setLast(1);return}}catch(e){}}})();
 /* ---------- Google account + cloud saves (Firebase) ---------- */
-const CLOUD_CFG={apiKey:"",authDomain:"",projectId:"",appId:""};/* paste your Firebase web config here to turn on Google sign-in */
+const CLOUD_CFG={apiKey:"AIzaSyC4NZwq1hG_yO6wZlNk_aEmAnY1Cchxqq0",authDomain:"deadstock-964f4.firebaseapp.com",projectId:"deadstock-964f4",appId:"1:791174610453:web:fc817627d7ca237a56581c"};/* Firebase web config */
 const cloud={on:!!(CLOUD_CFG.apiKey&&CLOUD_CFG.projectId),user:null,msg:"",busy:false,pend:{},t:null,auth:null,db:null},TOMB_KEY="deadStockTombV1";
 function tombs(){try{return JSON.parse(localStorage.getItem(TOMB_KEY))||{}}catch(e){return{}}}
 function tombSet(n,t){const o=tombs();if(t)o[n]=t;else delete o[n];try{localStorage.setItem(TOMB_KEY,JSON.stringify(o))}catch(e){}}
